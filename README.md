@@ -10,10 +10,15 @@
 Изучить возможности создания прокручиваемых списков в Jetpack Compose. В
 репозитории два самостоятельных приложения:
 
-- **Affirmations** — практическая часть: вертикальный ленивый список карточек
-  с изображениями и позитивными утверждениями;
-- **Courses** — контрольное задание для самопроверки: двухколоночная ленивая
-  сетка карточек учебных тем с обложкой, названием и количеством курсов.
+- **«Аффирмации»** (`Affirmations`) — практическая часть: вертикальный ленивый
+  список карточек с изображениями и позитивными утверждениями;
+- **«Курсы»** (`Courses`) — контрольное задание для самопроверки:
+  двухколоночная ленивая сетка карточек учебных тем с обложкой, названием и
+  количеством курсов.
+
+Пользовательские строки и подписи в приложениях переведены на русский язык.
+Имена проектов, пакетов, ресурсов и API сохранены как программные
+идентификаторы.
 
 ## Средства разработки
 
@@ -29,14 +34,14 @@
 
 | Папка | Приложение | Назначение |
 |---|---|---|
-| `Affirmations/` | Affirmations | `LazyColumn`, `items(list)`, `Card`, `Image`, `Text`; 10 утверждений и 10 иллюстраций |
-| `Courses/` | Courses | `LazyVerticalGrid`, `GridCells.Fixed(2)`, `Arrangement.spacedBy(8.dp)`, карточка темы; 24 темы и 24 обложки |
+| `Affirmations/` | Аффирмации | `LazyColumn`, `items(list)`, `Card`, `Image`, `Text`; 10 русских утверждений и 10 иллюстраций |
+| `Courses/` | Курсы | `LazyVerticalGrid`, `GridCells.Fixed(2)`, `Arrangement.spacedBy(8.dp)`, карточка темы; 24 русские темы и 24 обложки |
 | `docs/screenshots/` | — | Скриншоты приложений с эмулятора Android 8.0 |
 
 Каждый каталог — самостоятельный проект Android Studio с Gradle Wrapper.
 Исходный код разделён по пакетам `model`, `data` и корневому пакету приложения.
 
-## 1. Affirmations — практическая часть
+## 1. «Аффирмации» (проект `Affirmations`) — практическая часть
 
 ### Модель и источник данных
 
@@ -52,7 +57,8 @@ data class Affirmation(
 
 Класс `Datasource` в пакете `data` возвращает методом
 `loadAffirmations(): List<Affirmation>` десять объектов. Каждому элементу
-сопоставлены строки `affirmation1`…`affirmation10` и изображения
+сопоставлены русские строки `affirmation1`…`affirmation10` (от «Я сильный.»
+до «Я буду присутствовать в каждом моменте этого дня.») и изображения
 `R.drawable.image1`…`image10`. Все тексты находятся в
 `app/src/main/res/values/strings.xml`.
 
@@ -89,18 +95,18 @@ LazyColumn(modifier = modifier) {
 Изображения занимают верхнюю часть карточки, текст расположен под ними.
 Между карточками остаётся отступ за счёт `Modifier.padding(8.dp)`.
 
-<img src="docs/screenshots/Affirmations.png" width="300" alt="Affirmations: верхняя часть прокручиваемого списка утверждений">
+<img src="docs/screenshots/Affirmations.png" width="300" alt="Аффирмации: верхняя часть прокручиваемого списка — «Я сильный.» и «Я верю в себя.»">
 
 Список проверен прокруткой до последнего элемента. Ниже — промежуточное
 положение (утверждения № 3 и 4) и конец списка (фрагмент № 8, а также № 9 и 10):
 
-<img src="docs/screenshots/Affirmations_scrolled.png" width="300" alt="Affirmations: список прокручен, видны утверждения 3 и 4"> <img src="docs/screenshots/Affirmations_bottom.png" width="300" alt="Affirmations: нижняя часть списка, последние утверждения">
+<img src="docs/screenshots/Affirmations_scrolled.png" width="300" alt="Аффирмации: список прокручен, видны утверждения 3 и 4"> <img src="docs/screenshots/Affirmations_bottom.png" width="300" alt="Аффирмации: нижняя часть списка, последние русские утверждения">
 
 При последовательной прокрутке через `uiautomator dump` подтверждено наличие
-всех десяти текстов: от `I am strong.` до
-`I will be present in all the moments that this day brings.`
+всех десяти текстов: от «Я сильный.» до
+«Я буду присутствовать в каждом моменте этого дня.»
 
-## 2. Courses — контрольное задание для самопроверки
+## 2. «Курсы» (проект `Courses`) — контрольное задание для самопроверки
 
 ### Модель и данные
 
@@ -115,25 +121,26 @@ data class Topic(
 ```
 
 Объект `DataSource` содержит 24 темы. Это полный набор с рисунка 5.17:
-14 тем из перечня задания (Architecture, Crafts, Business, Culinary, Design,
-Fashion, Film, Gaming, Drawing, Lifestyle, Music, Painting, Photography, Tech)
-и ещё 10 тем, показанных на ожидаемом экране: Automotive, Biology, Ecology,
-Engineering, Finance, Geology, History, Journalism, Law, Physics.
+14 тем из перечня задания (архитектура, ремёсла, бизнес, кулинария, дизайн,
+мода, кино, игры, рисование, образ жизни, музыка, живопись, фотография,
+технологии) и ещё 10 тем, показанных на ожидаемом экране: автомобили,
+биология, экология, инженерия, финансы, геология, история, пресса, право,
+физика.
 
 | Тема | Курсов | Тема | Курсов | Тема | Курсов |
 |---|---:|---|---:|---|---:|
-| Architecture | 58 | Automotive | 30 | Biology | 90 |
-| Crafts | 121 | Business | 78 | Culinary | 118 |
-| Design | 423 | Ecology | 28 | Engineering | 67 |
-| Fashion | 92 | Finance | 100 | Film | 165 |
-| Gaming | 37 | Geology | 290 | Drawing | 326 |
-| History | 189 | Journalism | 96 | Law | 58 |
-| Lifestyle | 305 | Music | 212 | Painting | 172 |
-| Photography | 321 | Physics | 41 | Tech | 118 |
+| Архитектура | 58 | Автомобили | 30 | Биология | 90 |
+| Ремёсла | 121 | Бизнес | 78 | Кулинария | 118 |
+| Дизайн | 423 | Экология | 28 | Инженерия | 67 |
+| Мода | 92 | Финансы | 100 | Кино | 165 |
+| Игры | 37 | Геология | 290 | Рисование | 326 |
+| История | 189 | Пресса | 96 | Право | 58 |
+| Образ жизни | 305 | Музыка | 212 | Живопись | 172 |
+| Фотография | 321 | Физика | 41 | Технологии | 118 |
 
-Названия вынесены в строковые ресурсы `strings.xml`, обложки —
-в `res/drawable`. Соответствие темы, числа курсов и изображения задаётся
-в `data/DataSource.kt`.
+Названия тем вынесены в строковые ресурсы `strings.xml` и отображаются
+по-русски, обложки находятся в `res/drawable`. Соответствие темы, числа
+курсов и изображения задаётся в `data/DataSource.kt`.
 
 ### Сетка и карточка темы
 
@@ -164,9 +171,9 @@ LazyVerticalGrid(
 Иконка из точек и число находятся на одной строке, выравнивание —
 `Alignment.CenterVertically`.
 
-<img src="docs/screenshots/Courses.png" width="300" alt="Courses: двухколоночная сетка карточек тем с обложками и числом курсов">
+<img src="docs/screenshots/Courses.png" width="300" alt="Курсы: двухколоночная сетка карточек тем с обложками, русскими названиями и числом курсов">
 
-<img src="docs/screenshots/Courses_bottom.png" width="300" alt="Courses: нижняя часть сетки — Lifestyle, Music, Painting, Photography, Physics, Tech">
+<img src="docs/screenshots/Courses_bottom.png" width="300" alt="Курсы: нижняя часть сетки — «Образ жизни», «Музыка», «Живопись», «Фотография», «Физика», «Технологии»">
 
 При прокрутке сетки через `uiautomator dump` подтверждены все 24 названия
 тем и значения количества курсов из `DataSource`.
@@ -186,7 +193,7 @@ foreach ($project in "Affirmations", "Courses") {
 
 В Linux / macOS используется `./gradlew assembleDebug`. Готовый APK
 появляется в `<Проект>/app/build/outputs/apk/debug/app-debug.apk`.
-Оба проекта также открываются в Android Studio через File → Open.
+Оба проекта также открываются в Android Studio через «Файл → Открыть».
 
 ## Установка и запуск
 
@@ -205,8 +212,8 @@ adb shell am start -n com.example.courses/.MainActivity
 | `Affirmations: assembleDebug` | BUILD SUCCESSFUL |
 | `Courses: assembleDebug` | BUILD SUCCESSFUL |
 | `aapt dump badging` | У обоих APK: `sdkVersion:'24'`, `targetSdkVersion:'34'`, `compileSdkVersion='37'` |
-| Affirmations на эмуляторе Android 8.0 | Карточки содержат фото и текст; прокрутка открывает все 10 утверждений |
-| Courses на эмуляторе Android 8.0 | Сетка из двух столбцов; все 24 темы и количества курсов доступны прокруткой |
+| «Аффирмации» на эмуляторе Android 8.0 | Карточки содержат фото и русский текст; прокрутка открывает все 10 утверждений |
+| «Курсы» на эмуляторе Android 8.0 | Сетка из двух столбцов; все 24 русские темы и количества курсов доступны прокруткой |
 
 Скриншоты в `docs/screenshots` сняты с эмулятора Android 8.0.0 (API 26) после
 установки итоговых сборок. Источники учебных изображений перечислены в
