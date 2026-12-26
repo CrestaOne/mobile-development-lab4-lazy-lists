@@ -1,0 +1,25 @@
+name: Localize lab four interface
+
+on:
+  push:
+    paths:
+      - lab4-ru.zip
+
+permissions:
+  contents: write
+
+jobs:
+  apply-localization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Apply Russian localization
+        run: |
+          unzip -oq lab4-ru.zip -d .
+          git add -A
+          git rm -q lab4-ru.zip .github/workflows/import.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Localize lab 4 interface to Russian"
+          git push
